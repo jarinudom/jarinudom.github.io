@@ -1,563 +1,197 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jarin Udom</title>
-    <meta
-      name="description"
-      content="Jarin Udom — builder, cybersecurity sales engineer, and owner of Bards & Cards Game Shop in San Diego."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>"
-    />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffebc5">
+  <title>Jarin Udom | Robot Mode and Bards &amp; Cards, San Diego</title>
+  <meta name="description" content="Jarin Udom is a San Diego software developer, founder of Robot Mode, co-owner of Bards &amp; Cards Game Shop, Navy veteran and Dungeons &amp; Dragons player.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://jarinudom.com/">
+  <link rel="icon" href="assets/die.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="ard" href="ard.json" type="application/json">
+  <link rel="preload" href="assets/fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="dice.js" defer></script>
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Jarin Udom">
+  <meta property="og:title" content="Jarin Udom">
+  <meta property="og:description" content="I run Robot Mode, co-own Bards &amp; Cards Game Shop, and play D&amp;D in San Diego.">
+  <meta property="og:url" content="https://jarinudom.com/">
+  <meta property="og:image" content="https://jarinudom.com/assets/jarin-udom.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jarin Udom against an illustrated San Diego bay with a castle and dragon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@jarin">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://jarinudom.com/",
+    "name": "Jarin Udom",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://jarinudom.com/#jarin",
+      "name": "Jarin Udom",
+      "givenName": "Jarin",
+      "familyName": "Udom",
+      "url": "https://jarinudom.com/",
+      "image": "https://jarinudom.com/assets/jarin.avif",
+      "email": "jarin@jarinudom.com",
+      "homeLocation": {"@type": "City", "name": "San Diego, California"},
+      "description": "Software developer, founder of Robot Mode and co-owner of Bards & Cards Game Shop in San Diego.",
+      "worksFor": [
+        {"@type": "Organization", "@id": "https://robotmodehq.com/#organization", "name": "Robot Mode", "url": "https://robotmodehq.com/"},
+        {"@type": "Organization", "name": "Bards & Cards Game Shop", "url": "https://bardsandcards.com/"}
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/jarinudom/",
+        "https://github.com/jarinudom",
+        "https://www.instagram.com/jarin/",
+        "https://bsky.app/profile/jarin.bsky.social",
+        "https://x.com/jarin",
+        "https://www.threads.com/@jarin"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a href="./" class="crest" aria-label="Jarin Udom home"><img src="assets/die.svg" alt="" width="64" height="64"></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#backstory">Backstory</a>
+      <a href="#links">Elsewhere</a>
+    </nav>
+    <button id="roll" class="roll" hidden aria-haspopup="dialog">
+      <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 1 26 8v13L14 27 2 21V8ZM14 1v5L6 19h16L14 6 2 8l4 11 8 8 8-8 4-11-12-2M2 21l4-2m16 0 4 2"/></svg>
+      Roll a d20
+    </button>
+  </header>
 
-    <style>
-      :root {
-        --bg0: #070a16;
-        --bg1: #0b1028;
-        --card: rgba(255, 255, 255, 0.06);
-        --card2: rgba(255, 255, 255, 0.09);
-        --border: rgba(255, 255, 255, 0.12);
-        --text: rgba(255, 255, 255, 0.92);
-        --muted: rgba(255, 255, 255, 0.7);
-        --muted2: rgba(255, 255, 255, 0.55);
-        --accent: #7c5cff;
-        --accent2: #20d3ff;
-        --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-        --radius: 18px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-      }
-
-      body {
-        margin: 0;
-        font-family:
-          ui-sans-serif,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          Oxygen,
-          Ubuntu,
-          Cantarell,
-          "Helvetica Neue",
-          Arial,
-          "Apple Color Emoji",
-          "Segoe UI Emoji";
-        color: var(--text);
-        line-height: 1.55;
-        background:
-          radial-gradient(1200px 800px at 20% 10%, rgba(124, 92, 255, 0.35), transparent 60%),
-          radial-gradient(900px 700px at 90% 0%, rgba(32, 211, 255, 0.25), transparent 55%),
-          radial-gradient(900px 700px at 40% 105%, rgba(255, 105, 180, 0.18), transparent 55%),
-          linear-gradient(180deg, var(--bg0), var(--bg1));
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      a:focus-visible {
-        outline: 3px solid rgba(124, 92, 255, 0.65);
-        outline-offset: 3px;
-        border-radius: 10px;
-      }
-
-      .page {
-        min-height: 100%;
-        padding: 44px 18px;
-        display: flex;
-        justify-content: center;
-      }
-
-      .container {
-        width: min(980px, 100%);
-      }
-
-      .card {
-        background: linear-gradient(180deg, var(--card2), var(--card));
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        overflow: hidden;
-      }
-
-      .hero {
-        padding: 34px 28px;
-        position: relative;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(1000px 600px at 0% 0%, rgba(124, 92, 255, 0.18), transparent 60%),
-          radial-gradient(700px 500px at 100% 0%, rgba(32, 211, 255, 0.12), transparent 60%);
-        pointer-events: none;
-      }
-
-      .hero-inner {
-        position: relative;
-        display: grid;
-        grid-template-columns: 1.2fr 0.45fr 0.55fr;
-        gap: 18px;
-        align-items: start;
-      }
-
-      .avatar {
-        width: 100%;
-        max-width: 190px;
-        aspect-ratio: 1 / 1;
-        border-radius: 999px;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        background: rgba(0, 0, 0, 0.18);
-        box-shadow:
-          0 18px 40px rgba(0, 0, 0, 0.45),
-          0 0 0 6px rgba(124, 92, 255, 0.12);
-        margin-left: auto;
-      }
-
-      .avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      @media (max-width: 820px) {
-        .hero-inner {
-          grid-template-columns: 1fr;
-        }
-
-        .avatar {
-          max-width: 160px;
-          margin: 14px 0 2px;
-        }
-      }
-
-      .kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(0, 0, 0, 0.18);
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .kicker-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
-      }
-
-      h1 {
-        margin: 14px 0 10px;
-        font-size: clamp(2.2rem, 4vw, 3.2rem);
-        line-height: 1.06;
-        letter-spacing: -0.02em;
-      }
-
-      .subtitle {
-        margin: 0;
-        color: var(--muted);
-        font-size: 1.12rem;
-        max-width: 58ch;
-      }
-
-      .cta-row {
-        margin-top: 18px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--text);
-        transition:
-          transform 120ms ease,
-          background 120ms ease,
-          border-color 120ms ease;
-        user-select: none;
-      }
-
-      .btn:hover {
-        transform: translateY(-1px);
-        background: rgba(255, 255, 255, 0.085);
-        border-color: rgba(255, 255, 255, 0.22);
-      }
-
-      .btn.primary {
-        background: linear-gradient(135deg, rgba(124, 92, 255, 0.95), rgba(32, 211, 255, 0.85));
-        border-color: rgba(255, 255, 255, 0.18);
-      }
-
-      .btn.primary:hover {
-        background: linear-gradient(135deg, rgba(124, 92, 255, 1), rgba(32, 211, 255, 0.92));
-      }
-
-      .btn svg {
-        width: 18px;
-        height: 18px;
-        opacity: 0.95;
-      }
-
-      .quick {
-        padding: 18px 18px 18px 18px;
-        border-left: 1px solid rgba(255, 255, 255, 0.12);
-      }
-
-      @media (max-width: 820px) {
-        .quick {
-          border-left: none;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
-          padding-top: 16px;
-        }
-      }
-
-      .quick h2 {
-        margin: 0 0 10px;
-        font-size: 1.05rem;
-        color: rgba(255, 255, 255, 0.88);
-        letter-spacing: 0.01em;
-      }
-
-      .pill-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .pill {
-        padding: 8px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(0, 0, 0, 0.18);
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .grid {
-        margin-top: 16px;
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 14px;
-      }
-
-      .section {
-        padding: 22px 22px;
-      }
-
-      .section h2 {
-        margin: 0 0 10px;
-        font-size: 1.2rem;
-        letter-spacing: -0.01em;
-      }
-
-      .section p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .item {
-        grid-column: span 6;
-      }
-
-      @media (max-width: 820px) {
-        .item {
-          grid-column: span 12;
-        }
-      }
-
-      .item .label {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        font-weight: 650;
-      }
-
-      .item .label svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .footer {
-        margin: 18px 0 0;
-        text-align: center;
-        color: var(--muted2);
-        font-size: 0.95rem;
-      }
-
-      .footer a {
-        color: rgba(255, 255, 255, 0.82);
-        text-decoration: underline;
-        text-decoration-color: rgba(255, 255, 255, 0.28);
-      }
-
-      .footer a:hover {
-        text-decoration-color: rgba(255, 255, 255, 0.55);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .btn {
-          transition: none;
-        }
-        .btn:hover {
-          transform: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <main class="page">
-      <div class="container">
-        <section class="card hero" aria-label="Intro">
-          <div class="hero-inner">
-            <div class="hero-inner-left">
-              <div class="kicker">
-                <span class="kicker-dot" aria-hidden="true"></span>
-                <span>San Diego • tabletop & tech</span>
-              </div>
-
-              <h1>Jarin Udom</h1>
-              <p class="subtitle">
-                Builder by instinct. Former software dev → cybersecurity sales engineer.
-                Now the owner of <strong>Bards &amp; Cards</strong>, a community game shop.
-              </p>
-
-              <div class="cta-row" aria-label="Links">
-                <a class="btn primary" href="https://bardsandcards.com" target="_blank" rel="noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 10.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9.5"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M3 11l9-8 9 8"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  Bards &amp; Cards
-                </a>
-
-                <a class="btn" href="mailto:jarin@jarinudom.com">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 6h16v12H4z"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="m4 7 8 6 8-6"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  Email
-                </a>
-
-                <a class="btn" href="https://www.linkedin.com/in/jarinudom/" target="_blank" rel="noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v2a4 4 0 0 1 2-3z"
-                      fill="currentColor"
-                      opacity="0.92"
-                    />
-                    <path d="M2 9h4v12H2z" fill="currentColor" opacity="0.92" />
-                    <path
-                      d="M4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"
-                      fill="currentColor"
-                      opacity="0.92"
-                    />
-                  </svg>
-                  LinkedIn
-                </a>
-
-                <a class="btn" href="https://twitter.com/jarin" target="_blank" rel="noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M18.9 2H22l-6.8 7.8L23 22h-6.8l-5.3-6.9L4.8 22H2l7.4-8.5L1 2h7l4.8 6.3L18.9 2z"
-                      fill="currentColor"
-                      opacity="0.92"
-                    />
-                  </svg>
-                  X
-                </a>
-              </div>
-            </div>
-
-            <div class="avatar" aria-label="Photo">
-              <img
-                src="assets/jarin-headshot-square-600.jpg"
-                srcset="assets/jarin-headshot-square-600.jpg 600w, assets/jarin-headshot-square-900.jpg 900w"
-                sizes="(max-width: 820px) 160px, 190px"
-                alt="Headshot of Jarin Udom"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <aside class="quick" aria-label="Quick facts">
-              <h2>Quick facts</h2>
-              <div class="pill-list">
-                <span class="pill">Owner • Bards &amp; Cards</span>
-                <span class="pill">Cybersecurity SE</span>
-                <span class="pill">Software background</span>
-                <span class="pill">Community builder</span>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section class="grid" aria-label="Details">
-          <div class="card section item">
-            <div class="label">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 2v20"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M7 7h5a4 4 0 0 1 0 8H7V7z"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Business
-            </div>
-            <h2>Bards &amp; Cards Game Shop</h2>
-            <p>
-              A tabletop and TCG community space in San Diego — events, leagues, and a
-              welcoming place to play.
-            </p>
-          </div>
-
-          <div class="card section item">
-            <div class="label">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M4 6h16v12H4z"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M8 10h8"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M8 14h5"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
-              Work
-            </div>
-            <h2>Cybersecurity &amp; engineering</h2>
-            <p>
-              I like pragmatic systems: clear objectives, fast feedback loops, and
-              tooling that actually gets used.
-            </p>
-          </div>
-
-          <div class="card section item">
-            <div class="label">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 2 2 7l10 5 10-5-10-5Z"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M2 17l10 5 10-5"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M2 12l10 5 10-5"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Interests
-            </div>
-            <h2>Tabletop, ops, automation</h2>
-            <p>
-              I’m into running great events, keeping operations smooth, and
-              automating the boring stuff so people can focus on what matters.
-            </p>
-          </div>
-
-          <div class="card section item">
-            <div class="label">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M20 6 9 17l-5-5"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              Contact
-            </div>
-            <h2>Say hi</h2>
-            <p>
-              The best way to reach me is email:
-              <a href="mailto:jarin@jarinudom.com">jarin@jarinudom.com</a>.
-            </p>
-          </div>
-        </section>
-
-        <p class="footer">
-          Hosted on GitHub Pages •
-          <a href="https://github.com/jarinudom/jarinudom.github.io" target="_blank" rel="noreferrer">source</a>
-        </p>
+  <main id="main">
+    <section class="intro" aria-labelledby="jarin">
+      <div class="bio">
+        <h1 id="jarin">Jarin Udom</h1>
+        <p>I’m a software developer and Dungeon Master in San&nbsp;Diego. I run <a href="https://robotmodehq.com/">Robot Mode</a> and co-own <a href="https://bardsandcards.com/">Bards &amp; Cards</a>, a game shop in the Gaslamp Quarter.</p>
+        <div class="hello">
+          <a class="button" href="mailto:jarin@jarinudom.com"><svg aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Say hello</a>
+          <a href="https://www.linkedin.com/in/jarinudom/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg></a>
+          <a href="https://github.com/jarinudom" aria-label="GitHub"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg></a>
+          <a href="https://www.instagram.com/jarin/" aria-label="Instagram"><svg aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg></a>
+          <a href="https://bsky.app/profile/jarin.bsky.social" aria-label="Bluesky"><svg aria-hidden="true"><use href="assets/icons.svg#bluesky"/></svg></a>
+        </div>
       </div>
-    </main>
-  </body>
+      <div class="art">
+        <picture>
+          <source media="(max-width: 48rem)" srcset="assets/kingdom-mobile.avif" width="820" height="571">
+          <img class="bay" src="assets/kingdom.avif" width="1881" height="836" fetchpriority="high" alt="">
+        </picture>
+        <svg class="portrait" viewBox="0 0 318 440" role="img" aria-label="Jarin at the shop, hand on chin, wearing glasses, a ball cap and a pixel heart T-shirt">
+          <defs>
+            <path id="outline" transform="translate(-246 -284)" d="M254 615Q249 608 254 595L260 583Q268 551 271 512Q272 501 278 497Q288 478 300 474L349 458Q359 456 359 446L347 430L333 401L324 390L319 388L318 380L302 374Q293 368 319 347Q323 297 367 293Q419 288 431 355Q444 351 441 380Q444 392 435 393L443 436L463 447Q520 465 530 474Q552 482 555 547L560 641Q560 650 539 646L521 685L525 704L525 730H291L291 702L294 682L291 668Q260 668 254 615Z"/>
+            <clipPath id="silhouette"><use href="#outline"/></clipPath>
+            <filter id="print" color-interpolation-filters="sRGB">
+              <feColorMatrix values=".99 0 0 0 .02  0 .88 0 0 .09  0 0 .72 0 .09  0 0 0 1 0"/>
+            </filter>
+          </defs>
+          <use href="#outline" class="edge"/>
+          <image href="assets/jarin.avif" width="318" height="440" clip-path="url(#silhouette)" filter="url(#print)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-label="My work">
+      <article id="robot-mode">
+        <img src="assets/robot.webp" width="200" height="200" alt="">
+        <div>
+          <h2><a href="https://robotmodehq.com/">Robot Mode <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></h2>
+          <p>My software consultancy. I build custom apps and websites, and teach teams to use AI in their day-to-day work.</p>
+        </div>
+      </article>
+      <article id="bards-and-cards">
+        <img src="assets/book.webp" width="200" height="200" alt="">
+        <div>
+          <h2><a href="https://bardsandcards.com/">Bards &amp; Cards <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></h2>
+          <p>Our tabletop game shop in downtown San Diego. Come in for a set of dice, find a group, and stay for a campaign.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="story" id="backstory">
+      <article>
+        <h2>Backstory</h2>
+        <p>I grew up in Hawaiʻi working in my parents’ restaurant. In 1999 I joined the U.S. Navy, where I looked after databases and built web apps to keep track of paperwork and trouble tickets.</p>
+        <p>I started Robot Mode in 2006. Back then I was building online stores in Ruby on Rails.</p>
+        <p>In 2008 I built <a href="https://techcrunch.com/2008/10/08/come-and-get-it-naughty-america-is-building-an-itunes-for-porn/" aria-label="Naughty America Direct in TechCrunch, October 2008">Naughty America Direct</a>, a desktop video store for Mac and Windows. As far as I know, it was the first Adobe AIR app to process credit card payments securely. I also spent a good chunk of my time there keeping the sites fast under enterprise-scale traffic.</p>
+        <p>At JMJ Financial I turned financial data into charts under the very real job title of Technology Overlord. From 2015 to 2024 I worked in cybersecurity sales engineering at FireEye and then Trellix. I helped security teams make sense of large amounts of data and decide what to do next.</p>
+        <p>In 2021 I became a co-owner of Bards &amp; Cards. I still write SQL, only now the question is often “Do we have all 100 cards in this Commander deck?” We built a <a href="https://singles.bardsandcards.com/pages/multi-card-search">deck builder</a> so you can find out for yourself.</p>
+        <p>I play Dungeons &amp; Dragons on both sides of the DM screen. I’ve also built <a href="https://downlinkgame.com/">Downlink</a>, a cyberpunk RPG you play in Discord. It has one big advantage over my home game. Nobody has to agree on a Thursday.</p>
+        <a class="more" href="https://www.linkedin.com/in/jarinudom/">Full work history on LinkedIn <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+      </article>
+      <div class="album" aria-label="Photos from my camera roll" role="group">
+        <figure>
+          <img src="assets/window.avif" alt="Gold Bards &amp; Cards lettering above a toothy monster in the shop window" width="720" height="720" loading="lazy">
+          <figcaption>Our welcome committee.</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="assets/pub.avif" alt="Jarin in glasses and a black cap at the pub" width="820" height="820" loading="lazy">
+          <figcaption>Off the clock in San Diego.</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="assets/table.avif" alt="A space strategy game spread across a table filled with cards and miniatures" width="820" height="820" loading="lazy">
+          <figcaption>We’re going to need a bigger table.</figcaption>
+        </figure>
+        <figure hidden>
+          <img src="assets/shop.avif" alt="A wooden gaming table and shelves full of paints at Bards &amp; Cards" width="820" height="820" loading="lazy">
+          <figcaption>Before the players arrive.</figcaption>
+        </figure>
+        <div class="controls" hidden>
+          <button aria-label="Previous photo" type="button">←</button>
+          <output aria-live="polite">1 of 4</output>
+          <button aria-label="Next photo" type="button">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="links" class="links">
+      <div>
+        <h2>Elsewhere</h2>
+        <p>I’m @jarin in most places. Email is the best way to reach me.</p>
+        <a class="email" href="mailto:jarin@jarinudom.com">jarin@jarinudom.com</a>
+      </div>
+      <nav aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/jarinudom/"><svg aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a>
+        <a href="https://github.com/jarinudom"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</a>
+        <a href="https://bsky.app/profile/jarin.bsky.social"><svg aria-hidden="true"><use href="assets/icons.svg#bluesky"/></svg>Bluesky</a>
+        <a href="https://www.instagram.com/jarin/"><svg aria-hidden="true"><use href="assets/icons.svg#instagram"/></svg>Instagram</a>
+        <a href="https://www.threads.com/@jarin"><svg aria-hidden="true"><use href="assets/icons.svg#threads"/></svg>Threads</a>
+        <a href="https://x.com/jarin"><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg>X</a>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Jarin Udom</span>
+    <a href="https://www.youtube.com/watch?v=m5YHDARkBJ8">My interview on Wellness On The Rocks <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="result-title">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="die" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="112" height="112">
+          <path d="M32 1 60 17v30L32 63 4 47V17Z" fill="var(--green)"/>
+          <path d="M32 4 57 18v27L32 59 7 45V18ZM7 18l25-6 25 6-6 24-19 17-19-17ZM32 4v8L13 42h38L32 12M7 45l6-3m38 0 6 3" stroke="var(--brass)" fill="none" stroke-width="1.5"/>
+        </svg>
+        <span></span>
+      </div>
+      <h2 id="result-title"></h2>
+      <p id="outcome"></p>
+    </div>
+    <button class="button" id="reroll" autofocus>Roll again</button>
+  </dialog>
+</body>
 </html>

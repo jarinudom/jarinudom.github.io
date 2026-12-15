@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:jarinudom.com:profile",
+      "displayName": "Jarin Udom",
+      "type": "application/ld+json",
+      "description": "Professional background, San Diego businesses, contact information and social profiles for Jarin Udom.",
+      "representativeQueries": [
+        "Who is Jarin Udom?",
+        "How is Jarin Udom connected to Bards & Cards and Robot Mode?",
+        "How do I contact Jarin Udom?"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://jarinudom.com/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://jarinudom.com/#jarin",
+          "name": "Jarin Udom",
+          "email": "jarin@jarinudom.com",
+          "sameAs": ["https://www.linkedin.com/in/jarinudom/", "https://github.com/jarinudom"]
+        },
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://jarinudom.com/index.md",
+          "encodingFormat": "text/markdown"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Jarin Udom
+
+> Jarin Udom is a software developer and Dungeon Master based in San Diego, California. He founded Robot Mode and co-owns Bards & Cards Game Shop. Contact him at jarin@jarinudom.com.
+
+## About Jarin
+
+- [Personal profile](https://jarinudom.com/index.md): Background, work, interviews and social profiles.
+- [LinkedIn](https://www.linkedin.com/in/jarinudom/): Professional history.
+- [GitHub](https://github.com/jarinudom): Software projects.
+
+## Businesses
+
+- [Robot Mode](https://robotmodehq.com/): Software consulting, websites and hands-on AI training.
+- [Bards & Cards Game Shop](https://bardsandcards.com/): Tabletop games, trading cards and events in downtown San Diego.
