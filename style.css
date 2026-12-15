@@ -165,6 +165,8 @@ h1 { font-size: clamp(5rem, 9.45vw, 10rem); font-weight: 760; line-height: .94; 
 .story { padding-block: var(--space); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); }
 .story article { flex: 3 1 29rem; }
 .story p { margin-block-start: .85em; }
+/* Crimson Pro leaves wide spacing on both sides of the ʻokina. */
+.okina { margin-inline: -.14em; }
 .more { gap: .5rem; inline-size: fit-content; color: var(--rust); font-weight: 700; margin-block-start: 1rem; }
 .more svg, footer svg { inline-size: 1em; block-size: 1em; }
 .album { flex: 2 1 19rem; display: grid; justify-items: center; }
