@@ -16,9 +16,15 @@ I grew up working in my parents’ restaurant in Hawaiʻi. I joined the U.S. Nav
 
 In 2008 I built [Naughty America Direct](https://techcrunch.com/2008/10/08/come-and-get-it-naughty-america-is-building-an-itunes-for-porn/), a desktop video store for Mac and Windows. As far as I know, it was the first Adobe AIR app to process credit card payments securely. I also spent a good chunk of my time there keeping the sites fast under enterprise-scale traffic.
 
-At JMJ Financial I built data visualizations. I worked in cybersecurity sales engineering at FireEye and Trellix from 2015 to 2024. In 2021 I became a co-owner of Bards & Cards. I also play and run Dungeons & Dragons games.
+At JMJ Financial I built data visualizations. I worked in cybersecurity sales engineering at FireEye and Trellix from 2015 to 2024.
 
-[Work history on LinkedIn](https://www.linkedin.com/in/jarinudom/) · [Interview on Wellness On The Rocks](https://www.youtube.com/watch?v=m5YHDARkBJ8)
+In 2021 I became a co-owner of Bards & Cards. I still read code. I read a lot of decklists, too. Our [deck builder](https://singles.bardsandcards.com/pages/multi-card-search) answers the question “How much of this Commander deck can I take home tonight, and what’s the damage?” I also play and run Dungeons & Dragons games.
+
+[Work history on LinkedIn](https://www.linkedin.com/in/jarinudom/)
+
+## Would you like to know more?
+
+Taylor McQuade and I pulled up a couple of chairs at Bards & Cards for episode 5 of [Wellness on the Rocks](https://www.youtube.com/watch?v=m5YHDARkBJ8). We talked about growing up in my parents’ restaurant, finding my way into tech, and opening a game shop with Tony.
 
 ## Elsewhere
 

@@ -168,7 +168,7 @@ h1 { font-size: clamp(5rem, 9.45vw, 10rem); font-weight: 760; line-height: .94; 
 /* Crimson Pro leaves wide spacing on both sides of the ʻokina. */
 .okina { margin-inline: -.14em; }
 .more { gap: .5rem; inline-size: fit-content; color: var(--rust); font-weight: 700; margin-block-start: 1rem; }
-.more svg, footer svg { inline-size: 1em; block-size: 1em; }
+.more svg { inline-size: 1em; block-size: 1em; }
 .album { flex: 2 1 19rem; display: grid; justify-items: center; }
 figure {
   inline-size: min(100% - 2rem, 27rem);
@@ -191,6 +191,90 @@ figcaption { text-align: center; font: 560 1.24rem/1.2 Crimson, Georgia, serif; 
 .controls { gap: .75rem; margin-block-start: 2.4rem; font-weight: 600; }
 .controls button, .close { inline-size: 2.75rem; block-size: 2.75rem; font-size: 1.6rem; }
 .controls button { border: 1px solid; border-radius: 50%; }
+.interview {
+  grid-column: content;
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  align-items: center;
+  gap: calc(var(--space) * .56) 7%;
+  padding-block-end: var(--space);
+}
+.insignia {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.insignia::before, .insignia::after {
+  content: "";
+  flex: 1;
+  border-block-start: .24rem double color-mix(in oklch, var(--ink) 55%, transparent);
+}
+.insignia svg { inline-size: clamp(7.5rem, 12vw, 10rem); fill: var(--ink); }
+.interview-copy { grid-column: 2; }
+.interview h2 { text-wrap: balance; }
+.interview p { margin-block-start: 1em; }
+.interview em { font-weight: 650; font-style: normal; }
+.broadcast {
+  grid-area: 2 / 1;
+  inline-size: calc(100% - .75rem);
+  min-block-size: 200px;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: .25rem;
+  margin: .375rem;
+  box-shadow: 0 .6rem 1.2rem #11231a30;
+}
+.broadcast > * { grid-area: 1 / 1; }
+.broadcast img, .broadcast iframe { width: 100%; height: 100%; border: none; }
+.broadcast img { object-fit: cover; mix-blend-mode: luminosity; opacity: .92; }
+.broadcast time {
+  place-self: end;
+  background: var(--green);
+  color: var(--cream);
+  padding: .2em .55em;
+  margin: .6em;
+  font-size: .875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 1;
+}
+.broadcast button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: repeating-linear-gradient(transparent 0 3px, #0d251817 3px 4px);
+}
+.broadcast button span {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .6em 1.5em;
+  background: var(--brass);
+  color: var(--green);
+  border: 2px solid;
+  box-shadow: 0 0 0 2px var(--brass), 0 5px 0 2px var(--green);
+  font: italic 950 clamp(1rem, 1.6vw, 1.35rem)/1 DM, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  transform: skew(-9deg);
+}
+.broadcast button:is(:hover, :focus-visible) span { background: var(--cream); }
+.broadcast button:active span { transform: skew(-9deg) translateY(3px); }
+.broadcast button:focus-visible { outline-offset: .55rem; }
+@media (max-width: 56rem) {
+  .interview { grid-template-columns: 1fr; gap: 1.5rem; }
+  .interview-copy { grid-column: 1; text-align: center; }
+  .interview p { max-inline-size: 32em; margin-inline: auto; }
+  .interview .more { margin-inline: auto; }
+  .broadcast { grid-area: auto; }
+}
+
 .links { padding-block: var(--space); gap: 2rem 0; }
 .links p { margin-block: 1em; max-inline-size: 30ch; }
 .links nav { align-self: center; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -275,13 +359,20 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   .work img { inline-size: 21%; }
 }
+@media (max-width: 40rem) {
+  .mast nav a[href="#links"] { display: none; }
+}
 @media (max-width: 32rem) {
   .mast { flex-wrap: wrap; padding-block: .5rem; }
-  .mast nav { gap: .8rem; margin-inline: auto; }
-  .mast nav a:last-child { display: none; }
+  .mast nav { gap: .6rem; margin-inline: auto; }
+  .mast { gap: .5rem; }
+  .roll { padding-inline: .6rem; }
   .roll svg { display: none; }
   .work h2 { font-size: 1.85rem; }
   .hello { justify-content: center; }
   .hello .button { font-size: .925rem; padding-inline: .85rem; }
   .hello a:not(.button) { inline-size: clamp(2.3rem, 10vw, 2.75rem); font-size: 1.15rem; }
+}
+@media (max-width: 24rem) {
+  .mast nav a[href="#interview"] { display: none; }
 }

@@ -46,6 +46,16 @@
         {"@type": "Organization", "@id": "https://robotmodehq.com/#organization", "name": "Robot Mode", "url": "https://robotmodehq.com/"},
         {"@type": "Organization", "name": "Bards & Cards Game Shop", "url": "https://bardsandcards.com/"}
       ],
+      "subjectOf": {
+        "@type": "VideoObject",
+        "name": "Wellness On The Rocks #05 - Jarin Udom: Owner, Bards & Cards Game Shop",
+        "url": "https://www.youtube.com/watch?v=m5YHDARkBJ8",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/m5YHDARkBJ8",
+        "thumbnailUrl": "https://jarinudom.com/assets/wellness-on-the-rocks.jpg",
+        "uploadDate": "2025-04-09T22:38:16-07:00",
+        "duration": "PT1H45M56S",
+        "description": "Jarin Udom talks with Taylor McQuade about his family’s restaurant in Hawaiʻi, his career in tech and opening Bards & Cards in San Diego."
+      },
       "sameAs": [
         "https://www.linkedin.com/in/jarinudom/",
         "https://github.com/jarinudom",
@@ -60,11 +70,12 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
+  <header class="mast" id="top">
     <a href="./" class="crest" aria-label="Jarin Udom home"><img src="assets/die.svg" alt="" width="64" height="64"></a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#backstory">Backstory</a>
+      <a href="#interview">Interview</a>
       <a href="#links">Elsewhere</a>
     </nav>
     <button id="roll" class="roll" hidden aria-haspopup="dialog">
@@ -129,7 +140,7 @@
         <p>I started Robot Mode in 2006. Back then I was building online stores in Ruby on Rails.</p>
         <p>In 2008 I built <a href="https://techcrunch.com/2008/10/08/come-and-get-it-naughty-america-is-building-an-itunes-for-porn/" aria-label="Naughty America Direct in TechCrunch, October 2008">Naughty America Direct</a>, a desktop video store for Mac and Windows. As far as I know, it was the first Adobe AIR app to process credit card payments securely. I also spent a good chunk of my time there keeping the sites fast under enterprise-scale traffic.</p>
         <p>At JMJ Financial I turned financial data into charts under the very real job title of Technology Overlord. From 2015 to 2024 I worked in cybersecurity sales engineering at FireEye and then Trellix. I helped security teams make sense of large amounts of data and decide what to do next.</p>
-        <p>In 2021 I became a co-owner of Bards &amp; Cards. I still write SQL, only now the question is often “Do we have all 100 cards in this Commander deck?” We built a <a href="https://singles.bardsandcards.com/pages/multi-card-search">deck builder</a> so you can find out for yourself.</p>
+        <p>In 2021 I became a co-owner of Bards &amp; Cards. I still read code. I read a lot of decklists, too. Our <a href="https://singles.bardsandcards.com/pages/multi-card-search">deck builder</a> answers the question “How much of this Commander deck can I take home tonight, and what’s the damage?”</p>
         <p>I play Dungeons &amp; Dragons on both sides of the DM screen. I’ve also built <a href="https://downlinkgame.com/">Downlink</a>, a cyberpunk RPG you play in Discord. It has one big advantage over my home game. Nobody has to agree on a Thursday.</p>
         <a class="more" href="https://www.linkedin.com/in/jarinudom/">Full work history on LinkedIn <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
       </article>
@@ -158,6 +169,28 @@
       </div>
     </section>
 
+    <section class="interview" id="interview" aria-labelledby="interview-heading">
+      <div class="insignia" aria-hidden="true">
+        <svg viewBox="0 0 176 56" width="176" height="56">
+          <path id="wing" d="M0 4h42l19 12v6L40 12H9Zm14 12h24l23 10v6L36 24H22Zm13 12h9l25 8v6l-22-6Z"/>
+          <use href="#wing" transform="translate(176 0) scale(-1 1)"/>
+          <image href="assets/die.svg" x="60" y="0" width="56" height="56"/>
+        </svg>
+      </div>
+      <div class="interview-copy">
+        <h2 id="interview-heading">Would you like to know more?</h2>
+        <p>Taylor McQuade and I pulled up a couple of chairs at Bards &amp; Cards for episode 5 of <em>Wellness on the Rocks</em>. We talked about growing up in my parents’ restaurant, finding my way into tech, and opening a game shop with Tony.</p>
+        <a class="more" href="https://www.youtube.com/watch?v=m5YHDARkBJ8">Watch on YouTube <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="broadcast">
+        <img src="assets/wellness-on-the-rocks.jpg" alt="Jarin and Taylor McQuade recording their interview across a table at Bards &amp; Cards" loading="lazy" width="1280" height="720">
+        <button type="button" hidden aria-label="Yes, play the Wellness on the Rocks interview with Jarin Udom">
+          <span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1 15 9 1 17Z" fill="currentColor"/></svg>Yes</span>
+        </button>
+        <time datetime="PT1H45M56S">1:45:56</time>
+      </div>
+    </section>
+
     <section id="links" class="links">
       <div>
         <h2>Elsewhere</h2>
@@ -176,7 +209,7 @@
   </main>
   <footer>
     <span>© 2026 Jarin Udom</span>
-    <a href="https://www.youtube.com/watch?v=m5YHDARkBJ8">My interview on Wellness On The Rocks <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    <a href="#top">Back to top ↑</a>
   </footer>
   <dialog aria-labelledby="result-title">
     <form method="dialog"><button aria-label="Close" class="close">×</button></form>

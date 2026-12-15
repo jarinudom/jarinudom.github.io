@@ -50,3 +50,19 @@ function turnPage(delta) {
 prev.addEventListener('click', () => turnPage(-1));
 next.addEventListener('click', () => turnPage(1));
 controls.hidden = false;
+
+const play = document.querySelector('.broadcast button');
+// Keep the YouTube link available even when embeds or scripts are blocked.
+if (play && location.protocol !== 'file:') {
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.title = 'Wellness on the Rocks, episode 5 with Jarin Udom';
+    player.src = 'https://www.youtube-nocookie.com/embed/m5YHDARkBJ8?autoplay=1&playsinline=1';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    play.parentElement.replaceChildren(player);
+    player.focus();
+  });
+}
